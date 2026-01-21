@@ -1,0 +1,72 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JsonDispatcherMaui.Views.MainPage"
+             Title="Гуртки та семінари">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Open" Command="{Binding OpenCommand}" />
+        <ToolbarItem Text="Save" Command="{Binding SaveCommand}" />
+        <ToolbarItem Text="Add" Command="{Binding AddCommand}" />
+        <ToolbarItem Text="Edit" Command="{Binding EditCommand}" />
+        <ToolbarItem Text="Del" Command="{Binding DeleteCommand}" />
+        <ToolbarItem Text="About" Command="{Binding AboutCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout Padding="10" Spacing="10">
+
+        <SearchBar Placeholder="Пошук (назва/тема/керівник/староста/факультет/кафедра)"
+                   Text="{Binding SearchText}" />
+
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+            <Picker Grid.Column="0" Title="Тип"
+                    ItemsSource="{Binding TypeOptions}"
+                    SelectedItem="{Binding SelectedTypeOption}" />
+            <Picker Grid.Column="1" Title="День"
+                    ItemsSource="{Binding DayOptions}"
+                    SelectedItem="{Binding SelectedDayOption}" />
+            <Picker Grid.Column="2" Title="Курс"
+                    ItemsSource="{Binding CourseOptions}"
+                    SelectedItem="{Binding SelectedCourseOption}" />
+        </Grid>
+
+        <!-- Шапка таблиці -->
+        <Grid ColumnDefinitions="90,*,*,90,70,100"
+              BackgroundColor="{AppThemeBinding Light=#EEEEEE, Dark=#333333}"
+              Padding="6">
+            <Label Grid.Column="0" Text="Тип" FontAttributes="Bold"/>
+            <Label Grid.Column="1" Text="Назва" FontAttributes="Bold"/>
+            <Label Grid.Column="2" Text="Фак/Каф" FontAttributes="Bold"/>
+            <Label Grid.Column="3" Text="День" FontAttributes="Bold"/>
+            <Label Grid.Column="4" Text="Час" FontAttributes="Bold"/>
+            <Label Grid.Column="5" Text="Курс" FontAttributes="Bold"/>
+        </Grid>
+
+        <!-- Рядки -->
+        <CollectionView ItemsSource="{Binding FilteredItems}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedItem}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="90,*,*,90,70,100"
+                          Padding="6">
+                        <Label Grid.Column="0" Text="{Binding Type}" />
+                        <Label Grid.Column="1" Text="{Binding Title}" LineBreakMode="TailTruncation"/>
+                        <Label Grid.Column="2">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Faculty}" />
+                                    <Span Text=" / " />
+                                    <Span Text="{Binding Department}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label Grid.Column="3" Text="{Binding DayOfWeek}" />
+                        <Label Grid.Column="4" Text="{Binding StartTime}" />
+                        <Label Grid.Column="5" Text="{Binding TargetCourse}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

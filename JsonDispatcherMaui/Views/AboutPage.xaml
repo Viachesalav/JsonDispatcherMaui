@@ -1,0 +1,15 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JsonDispatcherMaui.Views.AboutPage"
+             Title="Про програму">
+
+    <VerticalStackLayout Padding="12" Spacing="8">
+        <Label Text="ПІБ: ______________________" />
+        <Label Text="Курс: _____________________" />
+        <Label Text="Група: ____________________" />
+        <Label Text="Рік: 2026" />
+        <Label Text="Опис:" FontAttributes="Bold" Margin="0,10,0,0"/>
+        <Label Text="Диспетчер JSON для ведення списку студентських гуртків та семінарів: відкриття JSON, перегляд у вигляді таблиці, додавання/редагування/видалення, пошук за кількома критеріями, збереження у файл."
+               LineBreakMode="WordWrap"/>
+    </VerticalStackLayout>
+</ContentPage>
